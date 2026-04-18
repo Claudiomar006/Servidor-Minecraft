@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas dos Macacos</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Catalogo Interativo</p>
+        <h1>Atlas dos Macacos</h1>
+        <p class="hero-text">
+          Um site em portugues com especies de macacos de diferentes continentes,
+          exibindo habitat, dieta, conservacao, comportamento social e curiosidades.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalogo">Explorar especies</a>
+          <a class="button button-secondary" href="#comparativo">Ver comparativo</a>
+        </div>
+      </div>
+      <aside class="hero-panel">
+        <div class="hero-panel-grid">
+          <article class="metric-card">
+            <span class="metric-label">Especies</span>
+            <strong id="species-count">0</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Continentes</span>
+            <strong id="continent-count">0</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Ameacadas</span>
+            <strong id="threatened-count">0</strong>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Grupos</span>
+            <strong id="group-count">0</strong>
+          </article>
+        </div>
+        <div class="spotlight">
+          <p class="spotlight-label">Destaque</p>
+          <h2 id="spotlight-name">Carregando...</h2>
+          <p id="spotlight-text"></p>
+        </div>
+      </aside>
+    </header>
+
+    <main>
+      <section class="section filters-section" id="catalogo">
+        <div class="section-heading">
+          <p class="eyebrow">Busca e Filtros</p>
+          <h2>Encontre especies por nome, continente ou risco</h2>
+        </div>
+        <div class="filters-bar">
+          <label class="field">
+            <span>Buscar</span>
+            <input id="search-input" type="search" placeholder="Ex.: mandril, sagui, japao">
+          </label>
+          <label class="field">
+            <span>Continente</span>
+            <select id="continent-filter">
+              <option value="Todos">Todos</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Grupo</span>
+            <select id="group-filter">
+              <option value="Todos">Todos</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Conservacao</span>
+            <select id="status-filter">
+              <option value="Todos">Todos</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="section content-grid">
+        <div class="catalog-column">
+          <div class="catalog-toolbar">
+            <p id="results-count">0 especies encontradas</p>
+            <button id="reset-filters" class="text-button" type="button">Limpar filtros</button>
+          </div>
+          <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+        </div>
+
+        <aside class="details-panel" id="details-panel">
+          <p class="eyebrow">Ficha Completa</p>
+          <div class="details-image-shell">
+            <img id="details-image" class="details-image" alt="Foto da especie selecionada">
+          </div>
+          <h2 id="details-name">Selecione um macaco</h2>
+          <p id="details-summary" class="details-summary">
+            Clique em um card para abrir informacoes detalhadas sobre a especie.
+          </p>
+          <p id="details-credit" class="details-credit"></p>
+          <div class="details-badges" id="details-badges"></div>
+          <dl class="details-list" id="details-list"></dl>
+          <div class="details-fact">
+            <p class="fact-label">Curiosidade</p>
+            <p id="details-fact">
+              Aqui vai aparecer um fato marcante da especie selecionada.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section comparison-section" id="comparativo">
+        <div class="section-heading">
+          <p class="eyebrow">Visao Geral</p>
+          <h2>Comparativo rapido das especies</h2>
+        </div>
+        <div id="comparison-grid" class="comparison-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <template id="card-template">
+    <article class="species-card">
+      <div class="card-photo-shell">
+        <img class="card-photo" alt="Foto da especie">
+      </div>
+      <div class="card-body">
+        <p class="card-group"></p>
+        <h3 class="card-name"></h3>
+        <p class="card-scientific"></p>
+        <p class="card-description"></p>
+        <div class="card-tags"></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="comparison-template">
+    <article class="comparison-card">
+      <h3 class="comparison-name"></h3>
+      <p class="comparison-line comparison-continent"></p>
+      <p class="comparison-line comparison-status"></p>
+      <p class="comparison-line comparison-diet"></p>
+    </article>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>
